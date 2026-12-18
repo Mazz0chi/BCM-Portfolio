@@ -21,13 +21,16 @@ export type Project = {
   /** What it was built with, shown next to the sector. */
   stack: string;
   url: string;
+  /** Which part of the image stays visible when the cell crops it. Default: top left. */
+  focus?: "center";
 };
 
 /**
- * Order = order in the grid: newest year first. The grid is a 12-cell bento (components/work-grid.tsx):
- * keep exactly 12 projects, or change `cells` there to match the new count.
+ * Order = order in the grid: newest year first. The grid is a 13-cell bento (components/work-grid.tsx):
+ * keep exactly 13 projects, or change `cells` there to match the new count.
  */
 export const projects: Project[] = [
+  { slug: "inward", title: "Inward", sector: { en: "Immigration services", es: "Trámites migratorios" }, year: 2026, stack: "Claude", url: "https://www.inwardpro.com/", focus: "center" },
   { slug: "jj-capinvest", title: "JJ Capinvest", sector: { en: "Investment firm", es: "Firma de inversión" }, year: 2026, stack: "Claude", url: "https://jjcapinvest.com/" },
   { slug: "888ci", title: "888 Capinvest", sector: { en: "Venture capital", es: "Capital de riesgo" }, year: 2026, stack: "Claude", url: "/proposals/888ci/index.html" },
   { slug: "proposolve", title: "Proposolve", sector: { en: "Proposal software", es: "Software de propuestas" }, year: 2026, stack: "Claude", url: "https://www.proposolve.com/" },

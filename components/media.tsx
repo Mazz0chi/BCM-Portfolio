@@ -22,6 +22,7 @@ export function Media({
   priority = false,
   sizes = "(min-width: 1024px) 60vw, 100vw",
   className,
+  focus,
 }: {
   src?: string | null;
   alt: string;
@@ -30,11 +31,13 @@ export function Media({
   priority?: boolean;
   sizes?: string;
   className?: string;
+  /** Default keeps the top left visible when the frame crops the image. */
+  focus?: "center";
 }) {
   return (
     <div className={cn("relative overflow-hidden rounded-3xl", tones[tone], className)}>
       {src ? (
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-left-top" />
+        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={cn("object-cover", focus === "center" ? "object-center" : "object-left-top")} />
       ) : (
         <p className="absolute bottom-4 left-5 font-mono text-xs text-mute">{slot}</p>
       )}

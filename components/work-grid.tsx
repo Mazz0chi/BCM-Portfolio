@@ -8,26 +8,28 @@ import type { Dict, Locale } from "@/lib/i18n";
 import { imageFor } from "@/lib/images";
 
 /**
- * 12-cell bento, one cell per project, every desktop row sums to 12 columns:
+ * 13-cell bento, one cell per project, every desktop row sums to 12 columns:
  *   row 1-2: [7, tall] [5] / [5]
- *   row 3:   [4] [4] [4]
+ *   row 3:   [6] [6]
  *   row 4:   [4] [4] [4]
  *   row 5:   [4] [4] [4]
+ *   row 6:   [6] [6]
  * Below lg it collapses to a single column with its own aspect ratios.
  */
 const cells = [
   { span: "lg:col-span-7 lg:row-span-2", tone: "accent", aspect: "aspect-[4/3]" },
   { span: "lg:col-span-5", tone: "two", aspect: "aspect-[16/10]" },
   { span: "lg:col-span-5", tone: "three", aspect: "aspect-[16/10]" },
+  { span: "lg:col-span-6", tone: "one", aspect: "aspect-[16/10]" },
+  { span: "lg:col-span-6", tone: "two", aspect: "aspect-[16/10]" },
+  { span: "lg:col-span-4", tone: "three", aspect: "aspect-[4/3]" },
   { span: "lg:col-span-4", tone: "one", aspect: "aspect-[4/3]" },
   { span: "lg:col-span-4", tone: "two", aspect: "aspect-[4/3]" },
   { span: "lg:col-span-4", tone: "three", aspect: "aspect-[4/3]" },
-  { span: "lg:col-span-4", tone: "three", aspect: "aspect-[4/3]" },
   { span: "lg:col-span-4", tone: "one", aspect: "aspect-[4/3]" },
   { span: "lg:col-span-4", tone: "two", aspect: "aspect-[4/3]" },
-  { span: "lg:col-span-4", tone: "one", aspect: "aspect-[4/3]" },
-  { span: "lg:col-span-4", tone: "three", aspect: "aspect-[4/3]" },
-  { span: "lg:col-span-4", tone: "accent", aspect: "aspect-[4/3]" },
+  { span: "lg:col-span-6", tone: "three", aspect: "aspect-[16/10]" },
+  { span: "lg:col-span-6", tone: "accent", aspect: "aspect-[16/10]" },
 ] as const;
 
 function Cell({
@@ -56,6 +58,7 @@ function Cell({
             alt={d.work.alt(project.title)}
             slot={`public/projects/${project.slug}.jpg`}
             tone={cell.tone}
+            focus={project.focus}
             sizes="(min-width: 1024px) 58vw, 100vw"
             className="size-full"
           />
